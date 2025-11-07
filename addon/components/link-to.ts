@@ -5,7 +5,7 @@ import EmberComponent from '@ember/component';
 import { assert, deprecate, runInDebug, warn } from '@ember/debug';
 import { getEngineParent } from '@ember/engine';
 import EngineInstance from '@ember/engine/instance';
-import { inject as injectService } from '@ember/service';
+import { service } from '@ember/service';
 import { DEBUG } from '@glimmer/env';
 import { isSimpleClick } from './_internals';
 import { HAS_BLOCK } from './_internals';
@@ -515,7 +515,7 @@ const LinkComponent = EmberComponent.extend({
     this.on(eventName, this, this._invoke);
   },
   //@ts-ignore
-  _routing: injectService('-routing') as any,
+  _routing: service('-routing') as any,
   _currentRoute: alias('_routing.currentRouteName'),
   _currentRouterState: alias('_routing.currentState'),
   _targetRouterState: alias('_routing.targetState'),
